@@ -1,12 +1,15 @@
 import streamlit as st
 import joblib
 import re
+from pathlib import Path
+
+PROJECT_DIR = Path(__file__).resolve().parent
 
 # Cache model and vectorizer loading so they don't reload on every interaction
 @st.cache_resource
 def load_artifacts():
-    model = joblib.load("D:/spam_message_detector/model.joblib")
-    vectorizer = joblib.load("D:/spam_message_detector/vectorizer.joblib")
+    model = joblib.load(PROJECT_DIR / "model.joblib")
+    vectorizer = joblib.load(PROJECT_DIR / "vectorizer.joblib")
     return model, vectorizer
 
 model, tfid = load_artifacts()

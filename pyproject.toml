@@ -1,22 +1,20 @@
 [project]
 name = "spam-message-detector"
 version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
+description = "SMS spam classification demo using TF-IDF and logistic regression"
+readme = "README.MD"
 authors = [
     { name = "awaisalidev13", email = "awaisali.dev.13@gmail.com" }
 ]
 requires-python = ">=3.11"
 dependencies = [
+    "joblib",
     "numpy",
     "pandas",
     "scikit-learn",
     "streamlit>=1.63.0",
 ]
 
-[project.scripts]
-spam-message-detector = "spam_message_detector:main"
-
-[build-system]
-requires = ["uv_build>=0.12.10,<0.13.0"]
-build-backend = "uv_build"
+[tool.uv]
+# This repository is a Streamlit app, not an installable Python package.
+package = false
