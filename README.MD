@@ -1,11 +1,17 @@
 # Spam Message Detector 🚫📩
 
-A simple machine learning project that classifies SMS text messages as **spam** or **ham** (not spam), built with `scikit-learn`. It uses TF-IDF for text vectorization and a Logistic Regression classifier, achieving **~98% accuracy** on the test set.
+A machine learning project that classifies SMS text messages as **spam** or **ham** (not spam), built with `scikit-learn`. It uses TF-IDF for text vectorization and a Logistic Regression classifier, achieving **~98% accuracy** on the test set.
 
 ## 📁 Project Structure
 
 ```
 spam_message_detector/
+├── app.py                    # Streamlit demo
+├── model.joblib              # Trained classifier
+├── vectorizer.joblib         # Fitted TF-IDF vectorizer
+├── pyproject.toml            # Project dependencies
+├── uv.lock                   # Locked dependency versions
+├── tests/                    # Streamlit smoke test
 ├── data/
 │   └── spam.csv              # SMS Spam Collection dataset
 ├── notebook/
@@ -40,44 +46,47 @@ The model is trained on the [SMS Spam Collection Dataset](https://archive.ics.uc
 
 *(Labels are encoded internally as `ham = 1`, `spam = 0`.)*
 
-## 🧰 Requirements
+## 🧰 Requirements and Quick Start
 
-- Python 3.8+
-- `pandas`
-- `numpy`
-- `scikit-learn`
-- `jupyter` (to run the notebook)
+- Python 3.11 (the version declared in `.python-version`)
+- [uv](https://docs.astral.sh/uv/) for installing dependencies from the lockfile
 
-Install them with:
+Clone the repository and launch the Streamlit demo:
 
 ```bash
-pip install pandas numpy scikit-learn jupyter
+git clone https://github.com/awaisalidev13/spam_message_detector.git
+cd spam_message_detector
+uv sync --locked
+uv run --locked streamlit run app.py
 ```
 
-## 🚀 Usage
+Streamlit opens the app in your browser. Enter an SMS message and select **Check Message** to classify it. The app loads the included model and vectorizer from its own directory, so no training or local absolute paths are required.
 
-1. Clone the repo:
-   ```bash
-   git clone https://github.com/awaisalidev13/spam_message_detector.git
-   cd spam_message_detector
-   ```
-2. Launch the notebook:
-   ```bash
-   jupyter notebook notebook/spam_detector.ipynb
-   ```
-3. Run all cells in order. The final cell will prompt you to enter a message and tell you whether it's spam:
-   ```
-   ======WELCOME TO SPAM DETECTOR=====================================
-   Enter the message to check : Congratulations! You've won a free prize, claim now!
-   This is a spam message.
-   ```
+Example inputs to try:
+
+- Spam-like: `WIN a free prize! Text CLAIM now to collect your reward.`
+- Ham-like: `Hey, I'll meet you at the library after class.`
+
+The saved artifacts were created with scikit-learn 1.9.0. Use the locked dependencies to avoid model compatibility issues. As with any joblib/pickle file, load artifacts only from a source you trust.
+
+## 🧪 Smoke Test
+
+From the repository root:
+
+```bash
+uv run --locked python -m unittest discover -s tests -v
+```
+
+The test runs the actual app from a different working directory, checks the two example classifications, and checks blank input.
+
+## 📓 Training notebook
+
+The notebook in `notebook/spam_detector.ipynb` contains data cleaning, training and held-out evaluation. It documents the reported test accuracy; the Streamlit demo does not retrain the model. Some original notebook export cells use an absolute Windows path and should be adjusted if you choose to regenerate artifacts on another machine.
 
 ## 🔮 Possible Improvements
 
-- Save the trained model and vectorizer (e.g. with `pickle` or `joblib`) so predictions don't require retraining every session.
-- Wrap the model in a simple web app or API (Flask/FastAPI/Streamlit) instead of a CLI prompt.
 - Experiment with other classifiers (Naive Bayes, SVM) or richer text preprocessing (stemming, stopword removal, n-grams).
-- Add a `requirements.txt` and automated tests.
+- Expand automated tests beyond the demo smoke test.
 
 ## 📄 License
 
